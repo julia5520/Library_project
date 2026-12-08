@@ -11,6 +11,7 @@ class Library:
         self.books = {}
         # member_id -> {"name": str, "borrowed": {isbn: due_date}}
         self.members = {}
+        self.renewed = set()
 
     # ---------- books ----------
         def add_book(self, isbn, title, author, copies=1):
@@ -59,7 +60,22 @@ class Library:
         member["borrowed"][isbn] = due
         book["copies"] -= 1
         return due
+    
+    def renew_book(self, member_id, isbn):
+        """Extend a loan by 7 days (only once per book). Returns new due date."""
+        if member_id not in self.members:
+            raise ValueError("Unknown member")
+        member = self.members[member_id]
+        if isbn not in member["borrowed"]:
+            raise ValueError("This member did not borrow this book")
+        if (member_id, isbn) in self.renewed:
+            raise ValueError("Book already renewed")
 
+        from datetime import timedelta
+        member["borrowed"][isbn] += timedelta(days=7)
+        self.renewed.add((member_id, isbn))
+        return member["borrowed"][isbn]
+    
     def return_book(self, member_id, isbn, today):
         """Take a book back. Returns the fine (0 if on time)."""
         if member_id not in self.members:
@@ -69,6 +85,7 @@ class Library:
             raise ValueError("This member did not borrow this book")
 
         due = member["borrowed"].pop(isbn)
+        self.renewed.discard((member_id, isbn))
         self.books[isbn]["copies"] += 1
         days_late = max(0, (today - due).days)
         return days_late * FINE_PER_DAY
