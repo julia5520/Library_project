@@ -47,6 +47,8 @@ class Library:
             raise ValueError("No copies available")
         if len(member["borrowed"]) >= MAX_BOOKS:
             raise ValueError("Borrow limit reached")
+        if isbn in member["borrowed"]:
+            raise ValueError("Member already borrowed this book")
 
         from datetime import timedelta
         due = today + timedelta(days=LOAN_DAYS)
