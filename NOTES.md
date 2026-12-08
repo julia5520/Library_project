@@ -53,3 +53,27 @@ Both branches changed the same line, FINE_PER_DAY, to different values (3 and 5)
 
 ## Why test after resolving a conflict
 Git only checks that the text merges, not that the code still behaves correctly. A resolved file can still have a syntax error or wrong logic, for example if a conflict marker is left behind or the chosen value breaks other behavior. Running tests confirms that the merged result works before it is committed.
+
+
+# Session 6 Notes
+
+## Why each test case was chosen
+- **Fine calculation (parametrized, 4 cases):** Early return (Dec 10) and return exactly on the due date (Dec 15) are boundary cases that must give a fine of 0. One day late (Dec 16) is the first case where a fine appears. Five days late (Dec 20) is an ordinary late return. Together they cover the bug we fixed (negative fine) and the boundary where lateness starts.
+- **Blank title (parametrized, "" and spaces only):** An empty string and a spaces-only string are the two typical ways a title can be "empty", and both must be rejected.
+- **Non-positive copies (parametrized, 0, -1, -5):** Zero is the boundary, and negative values are the invalid inputs that used to be accepted.
+- **Borrow the same book twice:** Verifies the bug fix from the first commit.
+- **Borrow limit:** Checks the rule that a member can hold at most 3 books by borrowing 3 and expecting the 4th to fail.
+- **Unknown member:** Checks that invalid input is rejected with a clear error.
+- **Renew only once:** Checks the new feature, both the normal case (7 extra days) and the rejected second renewal.
+- **Borrow decreases copies / return restores copy:** Check that the stock stays consistent.
+- **Search with empty, one and three books:** Covers an empty collection, a single item, and several items where only some match.
+- **Fixture `library`:** Creates a fresh library with 2 books and 1 member for every test, so tests stay independent and the setup is not repeated.
+
+## Behaviors still untested
+- Borrowing a book that does not exist, or one with no copies left.
+- Returning a book that the member did not borrow, or using an unknown member when returning.
+- Registering the same member id twice.
+- Adding a book with an ISBN that already exists (copies should increase).
+- Search by author name and case-insensitive search.
+- Renewing a book that was not borrowed, and renewal being cleared after the book is returned.
+- Some product decisions are still undefined, such as whether two members may share the same name.
