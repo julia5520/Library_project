@@ -66,5 +66,5 @@ class Library:
 
         due = member["borrowed"].pop(isbn)
         self.books[isbn]["copies"] += 1
-        days_late = (today - due).days
+        days_late = max(0, (today - due).days)
         return days_late * FINE_PER_DAY
