@@ -2,7 +2,7 @@
 
 LOAN_DAYS = 14      # how long a book can be kept
 MAX_BOOKS = 3       # max books per member at the same time
-FINE_PER_DAY = 3    # fine (EGP) for each late day
+FINE_PER_DAY = 4    # fine (EGP) for each late day
 
 
 class Library:
