@@ -13,10 +13,14 @@ class Library:
         self.members = {}
 
     # ---------- books ----------
-    def add_book(self, isbn, title, author, copies=1):
-        if isbn in self.books:
+        def add_book(self, isbn, title, author, copies=1):
+         if not title.strip():
+            raise ValueError("Book title cannot be empty")
+         if copies <= 0:
+            raise ValueError("Copies must be positive")
+         if isbn in self.books:
             self.books[isbn]["copies"] += copies
-        else:
+         else:
             self.books[isbn] = {"title": title, "author": author, "copies": copies}
 
     def search(self, query):
