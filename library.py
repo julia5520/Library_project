@@ -14,7 +14,7 @@ class Library:
         self.renewed = set()
 
     # ---------- books ----------
-        def add_book(self, isbn, title, author, copies=1):
+    def add_book(self, isbn, title, author, copies=1):
          if not title.strip():
             raise ValueError("Book title cannot be empty")
          if copies <= 0:
