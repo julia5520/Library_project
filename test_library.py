@@ -127,3 +127,19 @@ def test_renew_book_only_once(library):
     assert new_due == date(2026, 12, 22)
     with pytest.raises(ValueError, match="already renewed"):
         library.renew_book(1, "111")
+
+
+
+# Requirement: removing a book that is not in the catalog returns False
+# and leaves the catalog unchanged (regression test for the remove_book defect)
+def test_remove_missing_book_returns_false(library):
+    result = library.remove_book("999")
+    assert result is False
+    assert list(library.books) == ["111", "222"]
+
+
+# Requirement: removing an existing book returns True and removes it
+def test_remove_existing_book_returns_true_and_removes_it(library):
+    result = library.remove_book("111")
+    assert result is True
+    assert "111" not in library.books   

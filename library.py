@@ -24,6 +24,12 @@ class Library:
          else:
             self.books[isbn] = {"title": title, "author": author, "copies": copies}
 
+    def remove_book(self, isbn):
+        if isbn not in self.books:
+            return False  
+        del self.books[isbn]
+        return True
+    
     def search(self, query):
         """Return list of ISBNs whose title or author contains the query."""
         query = query.lower()
