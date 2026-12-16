@@ -26,7 +26,7 @@ class Library:
 
     def remove_book(self, isbn):
         if isbn not in self.books:
-            return True  # BUG: says success when nothing was removed
+            return False  
         del self.books[isbn]
         return True
     
